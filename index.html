@@ -1,0 +1,105 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Axis - 3D Animation</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            perspective: 450px;
+        }
+
+        .zigzag {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: zigzag 16s infinite linear;
+        }
+
+        .zigzag i {
+            --color: hsl(200 100% calc(var(--i) * 5% + 20%));
+
+            position: absolute;
+            top: 50%;
+            left: 50%;
+
+            font-size: 70px;
+            font-weight: 900;
+            font-style: normal;
+            white-space: nowrap;
+
+            background-image: linear-gradient(
+                45deg,
+                transparent 30%,
+                var(--color) 30%,
+                var(--color) 36%,
+                transparent 36%
+            );
+
+            background-size: 16px 8px;
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            transform: translate3d(
+                -50%,
+                -50%,
+                calc(var(--i) * 1px)
+            );
+        }
+
+        @keyframes zigzag {
+            from {
+                transform: rotateX(0deg) rotateY(30deg) rotateZ(0deg);
+            }
+
+            to {
+                transform: rotateX(360deg) rotateY(30deg) rotateZ(360deg);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="zigzag">
+
+        <i style="--i: 0">HILLARY OTIENO</i>
+        <i style="--i: 1">HILLARY OTIENO</i>
+        <i style="--i: 2">HILLARY OTIENO</i>
+        <i style="--i: 3">HILLARY OTIENO</i>
+        <i style="--i: 4">HILLARY OTIENO</i>
+        <i style="--i: 5">HILLARY OTIENO</i>
+        <i style="--i: 6">HILLARY OTIENO</i>
+        <i style="--i: 7">HILLARY OTIENO</i>
+        <i style="--i: 8">HILLARY OTIENO</i>
+        <i style="--i: 9">HILLARY OTIENO</i>
+        <i style="--i: 10">HILLARY OTIENO</i>
+        <i style="--i: 11">HILLARY OTIENO</i>
+        <i style="--i: 12">HILLARY OTIENO</i>
+        <i style="--i: 13">HILLARY OTIENO</i>
+        <i style="--i: 14">HILLARY OTIENO</i>
+        <i style="--i: 15">HILLARY OTIENO</i>
+
+    </div>
+
+</body>
+</html>
